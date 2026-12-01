@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "synthetic_demo": true,
+  "fields": {
+    "command.erase": {
+      "value": [
+        "0x60",
+        "0xD0"
+      ],
+      "sources": [
+        {
+          "page": 1,
+          "quote": "command.erase = 0x60 0xD0"
+        }
+      ]
+    },
+    "command.read": {
+      "value": [
+        "0x00",
+        "0x30"
+      ],
+      "sources": [
+        {
+          "page": 1,
+          "quote": "command.read = 0x00 0x30"
+        }
+      ]
+    },
+    "command.program": {
+      "value": [
+        "0x80",
+        "0x10"
+      ],
+      "sources": [
+        {
+          "page": 1,
+          "quote": "command.program = 0x80 0x10"
+        }
+      ]
+    },
+    "model": {
+      "value": "SIM-A",
+      "sources": [
+        {
+          "page": 1,
+          "quote": "model = SIM-A"
+        }
+      ]
+    },
+    "timing.tCLS": {
+      "value": {
+        "bound": "min",
+        "ns": 12.0,
+        "condition": "demo-mode-A"
+      },
+      "sources": [
+        {
+          "page": 2,
+          "quote": "timing.tCLS = min 12 ns; condition=demo-mode-A"
+        }
+      ]
+    },
+    "timing.tWP": {
+      "value": {
+        "bound": "min",
+        "ns": 15.0,
+        "condition": "demo-mode-A"
+      },
+      "sources": [
+        {
+          "page": 2,
+          "quote": "timing.tWP = min 15 ns; condition=demo-mode-A"
+        }
+      ]
+    },
+    "timing.tWH": {
+      "value": {
+        "bound": "min",
+        "ns": 10.0,
+        "condition": "demo-mode-A"
+      },
+      "sources": [
+        {
+          "page": 2,
+          "quote": "timing.tWH = min 10 ns; condition=demo-mode-A"
+        }
+      ]
+    },
+    "vendor": {
+      "value": "Samsung-demo",
+      "sources": [
+        {
+          "page": 1,
+          "quote": "vendor = Samsung-demo"
+        }
+      ]
+    }
+  }
+}

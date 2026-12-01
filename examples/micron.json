@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "synthetic_demo": true,
+  "fields": {
+    "command.erase": {
+      "value": [
+        "0x60",
+        "0xD0"
+      ],
+      "sources": [
+        {
+          "page": 1,
+          "quote": "command.erase = 0x60 0xD0"
+        }
+      ]
+    },
+    "command.read": {
+      "value": [
+        "0x00",
+        "0x30"
+      ],
+      "sources": [
+        {
+          "page": 1,
+          "quote": "command.read = 0x00 0x30"
+        }
+      ]
+    },
+    "command.program": {
+      "value": [
+        "0x80",
+        "0x10"
+      ],
+      "sources": [
+        {
+          "page": 1,
+          "quote": "command.program = 0x80 0x10"
+        }
+      ]
+    },
+    "model": {
+      "value": "SIM-B",
+      "sources": [
+        {
+          "page": 1,
+          "quote": "model = SIM-B"
+        }
+      ]
+    },
+    "timing.tCLS": {
+      "value": {
+        "bound": "min",
+        "ns": 18.0,
+        "condition": "demo-mode-B"
+      },
+      "sources": [
+        {
+          "page": 2,
+          "quote": "timing.tCLS = min 0.018 us; condition=demo-mode-B"
+        }
+      ]
+    },
+    "timing.tWP": {
+      "value": {
+        "bound": "min",
+        "ns": 20.0,
+        "condition": "demo-mode-B"
+      },
+      "sources": [
+        {
+          "page": 2,
+          "quote": "timing.tWP = min 20 ns; condition=demo-mode-B"
+        }
+      ]
+    },
+    "timing.tWH": {
+      "value": {
+        "bound": "min",
+        "ns": 12.0,
+        "condition": "demo-mode-B"
+      },
+      "sources": [
+        {
+          "page": 2,
+          "quote": "timing.tWH = min 12 ns; condition=demo-mode-B"
+        }
+      ]
+    },
+    "vendor": {
+      "value": "Micron-demo",
+      "sources": [
+        {
+          "page": 1,
+          "quote": "vendor = Micron-demo"
+        }
+      ]
+    }
+  }
+}
