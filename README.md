@@ -27,12 +27,15 @@ python3 -m unittest discover -s tests -v
 python3 main.py path/to/pj6-export.json
 ```
 
-## 選用本機語言模型
+## 使用 OpenAI 配對欄位
 
-預設由 Python 使用固定欄位對照。若本機 Ollama 已啟動且裝有支援工具呼叫的模型，可讓模型閱讀 C++ 欄位與 PJ6 欄位名稱，透過 `map_profile_fields` 提出對應。Python 會驗證模型的提案，對應正確才繼續產生 patch。
+在環境中設定 `OPENAI_API_KEY`，再執行：
 
 ```sh
-python3 main.py --model qwen3
+python3 -m pip install -r requirements.txt
+python3 main.py --model gpt-4.1-mini
 ```
+
+`planner.py` 透過 OpenAI Responses API 傳送 `firmware/registry.hpp` 的內容與 PJ6 的規格欄位名稱。模型用 `map_profile_fields` 回傳配對，例如 `t_wp` 對應 `timing.tWP`。Python 檢查配對後，從 JSON 取出實際數值，產生 patch 並編譯讀回。不帶 `--model` 時使用離線的固定對照表。
 
 範例的自動測試用模擬回應檢查工具呼叫成功與錯配的情境。整套流程驗證的是合成資料和主機端 C++ 查表行為，實體 NAND 的電氣時序與晶片操作需另行驗證。

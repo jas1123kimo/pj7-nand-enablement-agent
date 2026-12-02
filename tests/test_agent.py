@@ -1,9 +1,9 @@
-import io
 import json
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from main import MARKER, ROOT, find_registry, run
@@ -79,21 +79,19 @@ class EnablementTests(unittest.TestCase):
                 run(self.fixture, self.out)
         self.assertFalse(self.out.exists())
 
-    def test_local_model_tool_call_contract(self):
+    def test_openai_tool_call_contract(self):
         for field in ("command.read", "command.erase"):
             with self.subTest(field=field):
                 mapping = dict(SLOTS, read=field)
-                reply = {"message": {"tool_calls": [{"function": {
-                    "name": "map_profile_fields", "arguments": mapping}}]}}
-                with patch("planner.urllib.request.urlopen",
-                           return_value=io.BytesIO(json.dumps(reply).encode())) as server:
+                call = SimpleNamespace(type="function_call", name="map_profile_fields",
+                                       arguments=json.dumps(mapping))
+                with patch("planner.create_response", return_value=SimpleNamespace(output=[call])) as api:
                     if field == "command.read":
                         self.assertEqual(choose_mapping("test-model", "struct Profile;", self.doc["fields"]), SLOTS)
                     else:
                         with self.assertRaisesRegex(ValueError, "mapping"):
                             choose_mapping("test-model", "struct Profile;", self.doc["fields"])
-                    payload = json.loads(server.call_args.args[0].data)
-                    self.assertEqual(payload["tools"][0]["function"]["name"], "map_profile_fields")
+                    self.assertEqual(api.call_args.kwargs["tools"][0]["name"], "map_profile_fields")
 
 
 if __name__ == "__main__":

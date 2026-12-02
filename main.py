@@ -101,7 +101,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("metadata", type=Path, nargs="?", default=ROOT / "examples/micron.json")
     parser.add_argument("--out", type=Path, default=Path("output"))
-    parser.add_argument("--model", help="optional local Ollama model with tool calling")
+    parser.add_argument("--model", help="OpenAI model for field mapping (requires OPENAI_API_KEY)")
     args = parser.parse_args()
     try:
         result = run(args.metadata, args.out, args.model)
